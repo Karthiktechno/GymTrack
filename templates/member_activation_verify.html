@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block content %}<div class="row justify-content-center"><div class="col-md-5"><div class="card p-4"><h3>Verify & Create Password</h3>
+<form method="post">{% csrf_token %}<label class="form-label">Six-digit OTP</label><input class="form-control mb-2" name="code" maxlength="6" required><label class="form-label">New Password</label><input class="form-control mb-2" type="password" name="password" required><label class="form-label">Confirm Password</label><input class="form-control mb-3" type="password" name="confirm_password" required><button class="btn btn-primary w-100">Activate Account</button></form></div></div></div>{% endblock %}

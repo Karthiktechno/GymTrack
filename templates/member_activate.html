@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block content %}<div class="row justify-content-center"><div class="col-md-5"><div class="card p-4"><h3>Activate Member Account</h3>
+<form method="post">{% csrf_token %}<label class="form-label">Gym ID</label><input class="form-control mb-2" name="gym_id" placeholder="GYM001" required><label class="form-label">Registered Email or Mobile</label><input class="form-control mb-2" name="contact" required><label class="form-label">OTP Method</label><select class="form-select mb-3" name="method"><option value="email">Email</option><option value="sms">SMS</option></select><button class="btn btn-primary w-100">Send OTP</button></form></div></div></div>{% endblock %}

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}<h2 class="mb-4">Platform Owner Dashboard</h2>
+<div class="row g-3 mb-4">
+{% for label,key in counts.items %}<div class="col-6 col-md"><div class="card metric p-3"><div class="text-secondary text-uppercase small">{{ label }}</div><h3>{{ key }}</h3></div></div>{% endfor %}
+</div>
+<div class="card p-3 table-wrap"><table class="table align-middle"><thead><tr><th>Gym ID</th><th>Name</th><th>Owner</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for gym in gyms %}<tr><td>{{ gym.gym_id }}</td><td>{{ gym.name }}</td><td>{{ gym.owner_name }}</td><td><span class="badge bg-secondary">{{ gym.status }}</span></td><td>
+{% if gym.status != 'APPROVED' %}<form class="d-inline" method="post" action="{% url 'update_gym_status' gym.gym_id 'APPROVED' %}">{% csrf_token %}<button class="btn btn-success btn-sm">Approve</button></form>{% endif %}
+{% if gym.status != 'REJECTED' %}<form class="d-inline" method="post" action="{% url 'update_gym_status' gym.gym_id 'REJECTED' %}">{% csrf_token %}<button class="btn btn-warning btn-sm">Reject</button></form>{% endif %}
+{% if gym.status == 'APPROVED' %}<form class="d-inline" method="post" action="{% url 'update_gym_status' gym.gym_id 'SUSPENDED' %}">{% csrf_token %}<button class="btn btn-danger btn-sm">Suspend</button></form>{% endif %}
+{% if gym.status == 'SUSPENDED' %}<form class="d-inline" method="post" action="{% url 'update_gym_status' gym.gym_id 'APPROVED' %}">{% csrf_token %}<button class="btn btn-primary btn-sm">Reactivate</button></form>{% endif %}
+</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

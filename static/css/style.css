@@ -1,0 +1,12 @@
+:root { --navy:#0b1220; --blue:#1677ff; --grey:#f3f6fb; }
+body { background:var(--grey); color:#172033; }
+.gt-nav { background:var(--navy); min-height:68px; }
+.brand-mark { display:inline-grid; place-items:center; width:38px;height:38px;border-radius:10px;background:var(--blue); }
+.hero { min-height:520px;background:linear-gradient(135deg,#0b1220 0%,#101e38 100%);color:white;border-radius:24px; }
+.card { border:0;border-radius:16px;box-shadow:0 8px 28px rgba(27,39,62,.08); }
+.metric { border-left:4px solid var(--blue); }
+.gt-sidebar { width:220px;min-height:calc(100vh - 68px);background:var(--navy); }
+.gt-sidebar a { color:#cbd5e1;text-decoration:none;display:block;padding:10px 14px;border-radius:8px;margin:4px 0; }
+.gt-sidebar a:hover { background:#18243a;color:white; }
+.table-wrap { overflow-x:auto; }
+@media (max-width:768px){ .gt-sidebar{width:100%;min-height:auto}.hero{min-height:420px}.navbar .text-white-50{display:none} }

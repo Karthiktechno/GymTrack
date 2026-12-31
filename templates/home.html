@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero d-flex align-items-center px-4 px-md-5">
+  <div class="row w-100 align-items-center">
+    <div class="col-lg-7">
+      <span class="badge text-bg-primary mb-3">MULTI-GYM MANAGEMENT</span>
+      <h1 class="display-4 fw-bold">Run every gym from one powerful platform.</h1>
+      <p class="lead text-light opacity-75 mt-3">Members, memberships, payments, attendance and progress - connected in real time.</p>
+      <div class="d-flex flex-wrap gap-3 mt-4">
+        <a class="btn btn-primary btn-lg" href="{% url 'gym_register' %}">Register Your Gym</a>
+        <a class="btn btn-outline-light btn-lg" href="{% url 'login' %}">Sign In</a>
+        <a class="btn btn-link text-white" href="{% url 'member_activate' %}">Activate Member Account</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

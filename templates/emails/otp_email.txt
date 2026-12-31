@@ -1,0 +1,5 @@
+GymTrack
+
+Your verification code is: {{ otp }}
+
+This code expires in 5 minutes. If you did not request it, you can ignore this email. Never share this code with anyone.
