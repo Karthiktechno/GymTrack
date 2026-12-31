@@ -9,3 +9,6 @@ __pycache__/
 media/
 .certificates/
 staticfiles/
+# Local database backups
+db_backup_before_neon.sqlite3
+gymtrack_backup.json
