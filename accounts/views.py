@@ -17,6 +17,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.template.loader import render_to_string
 from django.utils import timezone
 from django.views.decorators.http import require_POST
+from django.http import HttpResponse, HttpResponseForbidden
 
 from .forms import GymRegistrationForm, OTPForm
 from .models import OTP, User
