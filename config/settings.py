@@ -37,9 +37,19 @@ OTP_DEVELOPMENT_MODE = env.bool('OTP_DEVELOPMENT_MODE', default=False)
 ALLOWED_HOSTS = env.list('ALLOWED_HOSTS', default=['127.0.0.1', 'localhost'])
 CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS', default=[])
 RENDER_EXTERNAL_HOSTNAME = env('RENDER_EXTERNAL_HOSTNAME', default='')
-if RENDER_EXTERNAL_HOSTNAME:
-    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
-    CSRF_TRUSTED_ORIGINS.append(f'https://{RENDER_EXTERNAL_HOSTNAME}')
+VERCEL_HOSTNAMES = [
+    env('VERCEL_URL', default=''),
+    env('VERCEL_BRANCH_URL', default=''),
+    env('VERCEL_PROJECT_PRODUCTION_URL', default=''),
+]
+DEPLOYMENT_HOSTNAMES = [RENDER_EXTERNAL_HOSTNAME, *VERCEL_HOSTNAMES]
+for hostname in DEPLOYMENT_HOSTNAMES:
+    if hostname:
+        if hostname not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(hostname)
+        origin = f'https://{hostname}'
+        if origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(origin)
 
 
 # Application definition
@@ -101,6 +111,8 @@ elif DEBUG:
     DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
 else:
     raise ImproperlyConfigured('Set DATABASE_URL to a persistent database when DEBUG=False.')
+if not DEBUG and DATABASES['default']['ENGINE'] != 'django.db.backends.postgresql':
+    raise ImproperlyConfigured('Production requires PostgreSQL configured through DATABASE_URL.')
 
 
 # Password validation
@@ -167,7 +179,7 @@ CSRF_COOKIE_SECURE = True
 if not DEBUG:
     SECURE_HSTS_SECONDS = 31536000
     SECURE_HSTS_INCLUDE_SUBDOMAINS = True
-if RENDER_EXTERNAL_HOSTNAME:
+if RENDER_EXTERNAL_HOSTNAME or env.bool('VERCEL', default=False):
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 
 # Default primary key field type

@@ -183,6 +183,55 @@ python manage.py collectstatic --noinput
 7. Keep all real credentials in Render's environment settings, never in
    GitHub or a committed `.env` file.
 
+## Deploy to Vercel with Neon
+
+Vercel's native Django runtime detects `manage.py`, loads the existing
+`config.wsgi.application`, runs `collectstatic`, and serves collected static
+assets through its CDN. No custom runtime, adapter, or `vercel.json` is
+required. Keep `STATIC_ROOT`, the manifest-based static storage, and WhiteNoise
+middleware configured as they are.
+
+1. Import the GymTrack GitHub repository into Vercel and enable Vercel system
+   environment variables for the project.
+2. Create or connect a Neon PostgreSQL database. Set `DATABASE_URL` to the
+   Neon pooled connection string and ensure it includes `sslmode=require`.
+   GymTrack refuses to start in production without PostgreSQL; it never falls
+   back to the local SQLite database when `DEBUG=False`.
+3. Set these environment variables for Production and Preview in Vercel. Keep
+   secret values in Vercel's Environment Variables settings, not in Git:
+
+   ```text
+   DEBUG=False
+   SECRET_KEY=<new, unique Django secret key>
+   DATABASE_URL=<Neon pooled PostgreSQL connection string>
+   OTP_DEVELOPMENT_MODE=False
+   EMAIL_BACKEND=django.core.mail.backends.smtp.EmailBackend
+   EMAIL_HOST=smtp.gmail.com
+   EMAIL_PORT=587
+   EMAIL_USE_TLS=True
+   EMAIL_HOST_USER=<sending Gmail address>
+   EMAIL_HOST_PASSWORD=<Google App Password>
+   DEFAULT_FROM_EMAIL=GymTrack <sending Gmail address>
+   ```
+
+   Vercel's `VERCEL_URL`, `VERCEL_BRANCH_URL`, and
+   `VERCEL_PROJECT_PRODUCTION_URL` are added to `ALLOWED_HOSTS` and HTTPS
+   `CSRF_TRUSTED_ORIGINS` automatically. Add any custom domain to both
+   `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` as appropriate. GymTrack trusts
+   Vercel's `X-Forwarded-Proto` header so HTTPS redirects and secure cookies
+   work behind its TLS proxy.
+4. Use Vercel's native Django build and start configuration; no custom build
+   command is needed. After Neon is connected, run `python manage.py migrate
+   --noinput` against the production environment, then create the platform
+   owner with `python manage.py createsuperuser`.
+5. Verify the deployed HTTPS site, Gmail OTP delivery, and database
+   connectivity. Use the same SMTP settings in Preview only if preview
+   deployments should send real email.
+
+Do not use the local `db.sqlite3` file as a deployment database, and do not
+commit `.env`, `.env.local`, Neon connection strings, Gmail App Passwords, or
+the Django secret key.
+
 ## Testing
 
 Run Django checks and tests:
