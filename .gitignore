@@ -12,3 +12,8 @@ staticfiles/
 # Local database backups
 db_backup_before_neon.sqlite3
 gymtrack_backup.json
+# Local database backups and sensitive exports
+db_backup_before_neon.sqlite3
+gymtrack_backup.json
+gymtrack_production.json
+.env_before_neon
